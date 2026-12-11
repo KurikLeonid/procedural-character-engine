@@ -51,29 +51,29 @@ ANATOMY_RULES=(
 
 def validate_plan(plan,skeleton=SKELETON):
     if not isinstance(plan,dict) or set(plan)!={'anatomy','phases'}:
-        raise ValueError('Некорректный анатомический план LLM')
+        raise ValueError('Invalid LLM anatomy plan')
     known={b['id'] for b in skeleton['bones']}; described=set()
     if not isinstance(plan['anatomy'],list) or not isinstance(plan['phases'],list) or not plan['phases']:
-        raise ValueError('LLM не описала анатомию или фазы движения')
+        raise ValueError('LLM did not describe anatomy or motion phases')
     for a in plan['anatomy']:
         if not isinstance(a,dict) or a.get('bone') not in known or a['bone'] in described or not a.get('role') or not a.get('movement_constraints'):
-            raise ValueError('Некорректные анатомические роли костей')
+            raise ValueError('Invalid anatomical bone roles')
         described.add(a['bone'])
     previous=0
     for phase in plan['phases']:
-        if not isinstance(phase,dict): raise ValueError('Некорректная фаза LLM')
+        if not isinstance(phase,dict): raise ValueError('Invalid LLM phase')
         start,end=phase.get('start'),phase.get('end')
         if type(start)!=int or type(end)!=int or not 0<=start<end<=59 or start!=previous:
-            raise ValueError('Фазы LLM должны непрерывно покрывать кадры 0…59')
+            raise ValueError('LLM phases must continuously cover frames 0–59')
         previous=end
         for key in ('label','body_mechanics','joint_mechanics','transition'):
-            if not isinstance(phase.get(key),str) or not phase[key].strip(): raise ValueError('LLM не описала механику фазы')
+            if not isinstance(phase.get(key),str) or not phase[key].strip(): raise ValueError('LLM did not describe phase mechanics')
         for key in ('support_bones','active_bones'):
             ids=phase.get(key)
-            if not isinstance(ids,list) or any(not isinstance(b,str) or b not in known for b in ids): raise ValueError('Неизвестная кость в плане LLM')
+            if not isinstance(ids,list) or any(not isinstance(b,str) or b not in known for b in ids): raise ValueError('Unknown bone in LLM plan')
         if not phase['active_bones'] or any(b not in described for b in phase['active_bones']+phase['support_bones']):
-            raise ValueError('Для задействованных костей не описаны анатомические роли')
-    if previous!=59: raise ValueError('Анатомический план LLM не покрывает конец сцены')
+            raise ValueError('Active bones are missing anatomical roles')
+    if previous!=59: raise ValueError('LLM anatomy plan does not cover the end of the scene')
 
 
 def request_json(key,system,user,schema,name):
@@ -84,9 +84,9 @@ def request_json(key,system,user,schema,name):
       headers={'Authorization':'Bearer '+key,'Content-Type':'application/json'})
     with urllib.request.urlopen(req,timeout=60) as res: result=json.load(res)
     choice=result['choices'][0]
-    if choice.get('finish_reason')!='stop': raise ValueError('LLM не завершила ответ: '+str(choice.get('finish_reason')))
+    if choice.get('finish_reason')!='stop': raise ValueError('LLM response is incomplete: '+str(choice.get('finish_reason')))
     message=choice['message']
-    if message.get('refusal'): raise ValueError('LLM отклонила запрос: '+message['refusal'])
+    if message.get('refusal'): raise ValueError('LLM refused the request: '+message['refusal'])
     return json.loads(message['content']),dict(model=result.get('model'),usage=result.get('usage'))
 
 
@@ -104,7 +104,7 @@ def schemas_for(skeleton):
 
 def generate(scenario,skeleton_id='dachshund.v1'):
     key=os.environ.get('OPENAI_API_KEY')
-    if not key: raise ValueError('Настоящий LLM недоступен: задайте OPENAI_API_KEY на сервере.')
+    if not key: raise ValueError('External LLM unavailable: set OPENAI_API_KEY on the server.')
     selected=get_skeleton(skeleton_id)
     animation_schema,plan_schema=schemas_for(selected)
     skeleton='Skeleton hierarchy, rest offsets, axis limits and safety zones: '+json.dumps(selected)
@@ -128,7 +128,7 @@ def generate(scenario,skeleton_id='dachshund.v1'):
       json.dumps(dict(scenario=scenario,anatomical_plan=plan),ensure_ascii=False),animation_schema,'animation')
     from .core import validate
     problems=validate(animation)
-    if problems: raise ValueError('Animation JSON LLM не прошёл проверку: '+json.dumps(problems,ensure_ascii=False))
+    if problems: raise ValueError('LLM Animation JSON failed validation: '+json.dumps(problems,ensure_ascii=False))
     total=sum((m.get('usage') or {}).get('total_tokens',0) for m in (planning,execution))
     return animation,dict(model=execution['model'],usage=dict(total_tokens=total),
                            motion_plan=plan,stages=dict(planning=planning,animation=execution))

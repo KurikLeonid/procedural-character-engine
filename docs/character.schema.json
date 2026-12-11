@@ -19,6 +19,35 @@
     "design_notes": {
       "type": "string"
     },
+    "joint_supports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "bone": {
+            "type": "string"
+          },
+          "radius": {
+            "type": "number"
+          },
+          "influences": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 4
+          }
+        },
+        "required": [
+          "bone",
+          "radius",
+          "influences"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 16
+    },
     "bones": {
       "type": "array",
       "items": {
@@ -304,6 +333,68 @@
               "rings"
             ],
             "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "sections"
+                ]
+              },
+              "edge": {
+                "type": "string"
+              },
+              "layer": {
+                "type": "string",
+                "enum": [
+                  "layer.primitives"
+                ]
+              },
+              "color": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "offset_local": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "rings": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "minItems": 2,
+                "maxItems": 24
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "edge",
+              "layer",
+              "color",
+              "offset_local",
+              "rings"
+            ],
+            "additionalProperties": false
           }
         ]
       },
@@ -421,6 +512,16 @@
     "settings": {
       "type": "object",
       "properties": {
+        "appearance": {
+          "type": "string",
+          "enum": [
+            "textured",
+            "clay"
+          ]
+        },
+        "surface_relaxation": {
+          "type": "integer"
+        },
         "voxel": {
           "type": "number"
         },
@@ -441,6 +542,8 @@
         }
       },
       "required": [
+        "appearance",
+        "surface_relaxation",
         "voxel",
         "blend",
         "texture_size",
@@ -504,6 +607,7 @@
     "name",
     "description",
     "design_notes",
+    "joint_supports",
     "bones",
     "primitives",
     "animation",

@@ -11,7 +11,13 @@ def quaternion(degrees):
 
 
 def pack_glb(mesh,spec,textures):
-    positions=mesh['vertices'][mesh['faces']].reshape(-1,3).astype('<f4');normals=np.repeat(textures['face_normals'],3,axis=0).astype('<f4');uv=textures['uv'].reshape(-1,2).astype('<f4');joints=mesh['joints'][mesh['faces']].reshape(-1,4).astype('<u2');weights=mesh['weights'][mesh['faces']].reshape(-1,4).astype('<f4')
+    faces=mesh['faces'];vertices=mesh['vertices'];positions=vertices[faces].reshape(-1,3).astype('<f4');joints=mesh['joints'][faces].reshape(-1,4).astype('<u2');weights=mesh['weights'][faces].reshape(-1,4).astype('<f4')
+    if textures is None:
+        # Area-weighted geometric normals reveal the volume without per-face paint seams.
+        tri=vertices[faces];area_normals=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0]);smooth=np.zeros_like(vertices)
+        for corner in range(3):np.add.at(smooth,faces[:,corner],area_normals)
+        smooth/=np.maximum(np.linalg.norm(smooth,axis=1,keepdims=True),1e-12);normals=smooth[faces].reshape(-1,3).astype('<f4');uv=np.zeros((len(positions),2),dtype='<f4')
+    else:normals=np.repeat(textures['face_normals'],3,axis=0).astype('<f4');uv=textures['uv'].reshape(-1,2).astype('<f4')
     document=dict(asset=dict(version='2.0',generator='Procedural Character Engine 0.2'),scene=0,scenes=[dict(nodes=[0,1])],nodes=[],bufferViews=[],accessors=[],buffers=[{}],meshes=[],skins=[],animations=[])
     binary=bytearray()
     def view(data,target=None):
@@ -23,7 +29,8 @@ def pack_glb(mesh,spec,textures):
         a=np.asarray(array);entry=dict(bufferView=view(a.tobytes(),target),componentType=component,count=len(a),type=type)
         if bounds:entry.update(min=a.min(axis=0).reshape(-1).astype(float).tolist(),max=a.max(axis=0).reshape(-1).astype(float).tolist())
         document['accessors'].append(entry);return len(document['accessors'])-1
-    attrs=dict(POSITION=accessor(positions,'VEC3',target=34962,bounds=True),NORMAL=accessor(normals,'VEC3',target=34962),TEXCOORD_0=accessor(uv,'VEC2',target=34962),JOINTS_0=accessor(joints,'VEC4',5123,34962),WEIGHTS_0=accessor(weights,'VEC4',target=34962))
+    attrs=dict(POSITION=accessor(positions,'VEC3',target=34962,bounds=True),NORMAL=accessor(normals,'VEC3',target=34962),JOINTS_0=accessor(joints,'VEC4',5123,34962),WEIGHTS_0=accessor(weights,'VEC4',target=34962))
+    if textures is not None:attrs['TEXCOORD_0']=accessor(uv,'VEC2',target=34962)
     document['meshes']=[dict(name=spec['name'],primitives=[dict(attributes=attrs,material=0,mode=4)])]
     document['nodes'].append(dict(name=spec['name']+' surface',mesh=0,skin=0))
     index={b['id']:i+1 for i,b in enumerate(spec['bones'])}
@@ -34,9 +41,12 @@ def pack_glb(mesh,spec,textures):
         document['nodes'].append(node)
     bind=mesh['field'].P;inverse=np.repeat(np.eye(4)[None,:,:],len(bind),axis=0);inverse[:,:3,3]=-bind
     document['skins']=[dict(name=spec['id']+' rig',joints=list(range(1,len(bind)+1)),skeleton=1,inverseBindMatrices=accessor(inverse.transpose(0,2,1).reshape(-1,16).astype('<f4'),'MAT4'))]
-    image0=view(textures['basecolor']);image1=view(textures['orm']);document['images']=[dict(name='baseColor',bufferView=image0,mimeType='image/png'),dict(name='occlusionRoughnessMetallic',bufferView=image1,mimeType='image/png')]
-    document['samplers']=[dict(magFilter=9729,minFilter=9729,wrapS=33071,wrapT=33071)];document['textures']=[dict(sampler=0,source=0),dict(sampler=0,source=1)]
-    document['materials']=[dict(name='Baked low-poly',pbrMetallicRoughness=dict(baseColorTexture=dict(index=0),metallicRoughnessTexture=dict(index=1),metallicFactor=0,roughnessFactor=1),occlusionTexture=dict(index=1,strength=1),doubleSided=False)]
+    if textures is not None:
+        image0=view(textures['basecolor']);image1=view(textures['orm']);document['images']=[dict(name='baseColor',bufferView=image0,mimeType='image/png'),dict(name='occlusionRoughnessMetallic',bufferView=image1,mimeType='image/png')]
+        document['samplers']=[dict(magFilter=9729,minFilter=9729,wrapS=33071,wrapT=33071)];document['textures']=[dict(sampler=0,source=0),dict(sampler=0,source=1)]
+        document['materials']=[dict(name='Baked low-poly',pbrMetallicRoughness=dict(baseColorTexture=dict(index=0),metallicRoughnessTexture=dict(index=1),metallicFactor=0,roughnessFactor=1),occlusionTexture=dict(index=1,strength=1),doubleSided=False)]
+    else:
+        document['materials']=[dict(name='Untextured clay',pbrMetallicRoughness=dict(baseColorFactor=[.55,.59,.63,1],metallicFactor=0,roughnessFactor=.9),doubleSided=False)]
     anim=spec['animation'];count=anim['frame_count'];steps=int(spec['settings'].get('validation_substeps',1));frame_samples=list(np.arange(0,count-1+.5/steps,1/steps))+[count];times=np.asarray(frame_samples,dtype='<f4')/anim['fps'];times[-1]=anim['duration'];time_accessor=accessor(times.reshape(-1,1),'SCALAR',bounds=True);samplers=[];channels=[]
     for track in anim['tracks']:
         bid=track['bone'];rotation=track['channel']=='rotation';values=[];previous=None

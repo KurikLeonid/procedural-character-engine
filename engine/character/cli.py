@@ -7,7 +7,8 @@ def main():
     p.add_argument('spec',type=Path);p.add_argument('--out',type=Path,required=True);args=p.parse_args()
     report,files=compile_character(json.loads(args.spec.read_text()))
     args.out.mkdir(parents=True,exist_ok=True)
-    if not report['ok']:(args.out/'character.glb').unlink(missing_ok=True)
+    for name in ['character.glb','basecolor.png','orm.png']:
+        if name not in files:(args.out/name).unlink(missing_ok=True)
     for name,data in files.items():
         if name=='character.glb' and not report['ok']:continue
         (args.out/name).write_bytes(data)

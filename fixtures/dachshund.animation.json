@@ -6,43 +6,43 @@
   "frame_count": 60,
   "actions": [
     {
-      "label": "Бег слева",
+      "label": "Run in from the left",
       "start": 0,
       "end": 12,
       "kind": "run"
     },
     {
-      "label": "Прыжок 1",
+      "label": "Jump 1",
       "start": 12,
       "end": 18,
       "kind": "jump"
     },
     {
-      "label": "Прыжок 2",
+      "label": "Jump 2",
       "start": 18,
       "end": 24,
       "kind": "jump"
     },
     {
-      "label": "Прыжок 3",
+      "label": "Jump 3",
       "start": 24,
       "end": 30,
       "kind": "jump"
     },
     {
-      "label": "Сальто",
+      "label": "Flip",
       "start": 30,
       "end": 42,
       "kind": "flip"
     },
     {
-      "label": "Взгляд в камеру",
+      "label": "Look at the camera",
       "start": 42,
       "end": 48,
       "kind": "look"
     },
     {
-      "label": "Виляние хвостом",
+      "label": "Tail wag",
       "start": 48,
       "end": 59,
       "kind": "wag"

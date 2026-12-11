@@ -3,7 +3,7 @@
 window.PrimitiveView=class PrimitiveView{
  constructor(canvas){
   const gl=this.gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false});
-  if(!gl)throw new Error('Браузер не поддерживает объёмный просмотр WebGL.');
+  if(!gl)throw new Error('This browser does not support WebGL 3D rendering.');
   const vertex=`attribute vec3 aPosition;attribute vec3 aNormal;
    uniform mat3 uBasis;uniform mat3 uNormal;uniform vec3 uCenter;uniform vec2 uCamera;uniform vec2 uProjection;uniform float uDistance;varying vec3 normal;
    void main(){vec3 p=uBasis*aPosition+uCenter;normal=normalize(uNormal*aNormal);
@@ -80,7 +80,7 @@ window.PrimitiveView=class PrimitiveView{
     const delta=b.map((x,i)=>x-a[i]),length=Math.hypot(...delta);if(length<1e-8)continue;
     const y=unit(delta),x=unit(cross(y,Math.abs(y[2])<.95?[0,0,1]:[1,0,0])),z=cross(x,y);
     basis=[[x[0],y[0],z[0]],[x[1],y[1],z[1]],[x[2],y[2],z[2]]];normal=basis;center=a.map((v,i)=>(v+b[i])/2);mesh=this.mesh('capsule',length,part.radius);
-   }else if(part.type==='loft'){
+   }else if((part.type==='loft'||part.type==='sections')){
     center=a;basis=rotations[edge.start];normal=basis;mesh=this.loftMesh(part,bones.get(edge.end).offset);
    }else{
     const radii=part.type==='sphere'?[part.radius,part.radius,part.radius]:part.radii;

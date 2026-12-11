@@ -1,6 +1,6 @@
 {
   "id": "human.v1",
-  "name": "Человек",
+  "name": "Human",
   "bones": [
     {
       "id": "bone.root",

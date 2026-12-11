@@ -1,52 +1,52 @@
 {
   "source": "assistant_llm",
-  "scenario": "Человек делает глубокий выпад, выходит из него с разворотом, выполняет прыжок с поворотом, мягко приземляется и кланяется.",
-  "anatomy": "Тазобедренные суставы сгибаются до коленей, колени — только в разрешённую сторону; голеностопы компенсируют наклон голени. Ключицы, плечи, локти и запястья работают совместно. Поясница и грудь распределяют наклон, шея удерживает направление головы.",
+  "scenario": "A person performs a deep lunge, rises and turns, jumps with a turn, lands softly and bows.",
+  "anatomy": "Hips flex before knees, which bend only in the permitted direction; ankles compensate for shin tilt. Clavicles, shoulders, elbows and wrists work together. Lumbar spine and chest distribute the lean; the neck maintains head direction.",
   "phases": [
     {
       "frames": [
         0,
         10
       ],
-      "mechanics": "Разноимённая работа ног: передняя нога глубоко сгибается, задняя отводится. Руки выходят вперёд и в стороны для противовеса, корпус наклоняется к передней опоре."
+      "mechanics": "The front leg bends deeply while the rear leg extends back. Arms reach forward and sideways as counterweights; the torso leans toward the front support."
     },
     {
       "frames": [
         10,
         22
       ],
-      "mechanics": "Выход из выпада, последовательное переступание и разворот на 180 градусов. Бёдра и колени поднимают свободную ногу; руки меняют положение асимметрично."
+      "mechanics": "Rise from the lunge, step and turn 180 degrees. Hips and knees lift the free leg; arms change position asymmetrically."
     },
     {
       "frames": [
         22,
         28
       ],
-      "mechanics": "Подготовка прыжка: сгибание бёдер, коленей и голеностопов, затем разгибание и взмах обеих рук."
+      "mechanics": "Prepare for the jump: flex hips, knees and ankles, then extend them and swing both arms."
     },
     {
       "frames": [
         28,
         38
       ],
-      "mechanics": "Прыжок с дополнительным поворотом на 180 градусов. В воздухе ноги поджаты через согласованное сгибание бёдер и коленей, руки раскрыты; к концу полёта колени разгибаются для посадки."
+      "mechanics": "Jump with another 180-degree turn. Hips and knees tuck the legs in flight; arms open. Knees extend before landing."
     },
     {
       "frames": [
         38,
         46
       ],
-      "mechanics": "Посадка с повторным сгибанием ног и небольшим наклоном корпуса, затем выпрямление. Полный объём стоп и остальных рёбер остаётся выше пола."
+      "mechanics": "Land with another knee bend and small torso lean, then straighten. Feet and all other edge volumes remain above the floor."
     },
     {
       "frames": [
         46,
         59
       ],
-      "mechanics": "Поклон через таз, поясницу и грудь; шея компенсирует наклон, руки уходят назад и в стороны, затем возвращение в устойчивую стойку."
+      "mechanics": "Bow through hips, lumbar spine and chest. The neck compensates; arms move back and sideways before returning to a stable stance."
     }
   ],
-  "constraints": "Явные ключевые позы LLM. Движок не создаёт движения. Проверяются суставы и капсулы слоёв в 237 позах; это не физическая симуляция и не проверка динамического баланса.",
+  "constraints": "Explicit LLM-authored key poses; the runtime does not create motion. Joint and layer capsules are checked in 237 sampled poses. This is not a physics simulation or a dynamic-balance test.",
   "camera": {
     "yaw": 0.55,
     "pitch": 0.2

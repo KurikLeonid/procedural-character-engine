@@ -6,37 +6,37 @@
   "frame_count": 60,
   "actions": [
     {
-      "label": "Поднять руки",
+      "label": "Raise arms",
       "kind": "custom",
       "start": 0,
       "end": 14
     },
     {
-      "label": "Удержать позу",
+      "label": "Hold pose",
       "kind": "custom",
       "start": 14,
       "end": 20
     },
     {
-      "label": "Поворот",
+      "label": "Turn",
       "kind": "custom",
       "start": 20,
       "end": 27
     },
     {
-      "label": "Вернуться и опустить руки",
+      "label": "Return and lower arms",
       "kind": "custom",
       "start": 27,
       "end": 34
     },
     {
-      "label": "Присесть",
+      "label": "Crouch",
       "kind": "custom",
       "start": 34,
       "end": 47
     },
     {
-      "label": "Выпрямиться",
+      "label": "Stand up",
       "kind": "custom",
       "start": 47,
       "end": 59

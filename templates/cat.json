@@ -1,6 +1,6 @@
 {
   "id": "cat.v1",
-  "name": "Кошка",
+  "name": "Cat",
   "bones": [
     {
       "id": "bone.root",

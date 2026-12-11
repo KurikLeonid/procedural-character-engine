@@ -6,25 +6,25 @@
   "frame_count": 60,
   "actions": [
     {
-      "label": "Танцевальный оборот",
+      "label": "Dance turn",
       "kind": "custom",
       "start": 0,
       "end": 24
     },
     {
-      "label": "Подъём колена",
+      "label": "Raise knee",
       "kind": "custom",
       "start": 24,
       "end": 36
     },
     {
-      "label": "Равновесие",
+      "label": "Balance",
       "kind": "custom",
       "start": 36,
       "end": 42
     },
     {
-      "label": "Возвращение в стойку",
+      "label": "Return to stance",
       "kind": "custom",
       "start": 42,
       "end": 59

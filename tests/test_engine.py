@@ -66,5 +66,5 @@ class EngineTests(unittest.TestCase):
  def test_invalid_plan_prevents_animation_request(self):
   response=BytesIO(json.dumps(dict(model='test',choices=[dict(finish_reason='stop',message=dict(content='{"anatomy":[],"phases":[]}'))])).encode())
   with patch.dict('os.environ',{'OPENAI_API_KEY':'test-only'}),patch('urllib.request.urlopen',return_value=response) as call:
-   with self.assertRaisesRegex(ValueError,'анатомию'):generate('anything')
+   with self.assertRaisesRegex(ValueError,'anatomy'):generate('anything')
    self.assertEqual(call.call_count,1)

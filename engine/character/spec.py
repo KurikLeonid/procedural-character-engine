@@ -47,16 +47,21 @@ def validate_spec(d):
         else:pids.add(p['id'])
         if not isinstance(p.get('edge'),str) or p['edge'] not in edges:errors.append(issue('BINDING',path+'.edge','Primitive must bind to an existing bone edge.'))
         kind=p.get('type')
-        if kind not in ('capsule','sphere','ellipsoid','loft'):errors.append(issue('SHAPE',path+'.type','Allowed: capsule, sphere, ellipsoid, loft.'))
+        if kind not in ('capsule','sphere','ellipsoid','loft','sections'):errors.append(issue('SHAPE',path+'.type','Allowed: capsule, sphere, ellipsoid, loft, sections.'))
         if kind in ('capsule','sphere') and (type(p.get('radius')) not in (int,float) or not math.isfinite(p['radius']) or not .003<=p['radius']<=2):errors.append(issue('SIZE',path+'.radius','Radius must be 0.003–2 meters.'))
         if kind=='ellipsoid' and (not finite_vector(p.get('radii')) or any(not .003<=x<=2 for x in p['radii'])):errors.append(issue('SIZE',path+'.radii','Radii must be finite and positive, at most 2 meters.'))
-        if kind=='loft':
+        if kind in ('loft','sections'):
             if isinstance(p.get('edge'),str) and p['edge'] in edges and finite_vector(edges[p['edge']].get('offset')) and sum(x*x for x in edges[p['edge']]['offset'])<1e-12:errors.append(issue('ZERO_EDGE',path+'.edge','A loft needs a nonzero edge length.'))
             rings=p.get('rings')
-            if not isinstance(rings,list) or len(rings)!=2 or not all(finite_vector(a) and .003<=a[1]<=2 and .003<=a[2]<=2 for a in rings) or rings[0][0]>=rings[1][0]:errors.append(issue('LOFT',path+'.rings','Use two ordered convex cross sections: [t, radius_x, radius_z].'))
+            if not isinstance(rings,list) or not 2<=len(rings)<=24 or (kind=='loft' and len(rings)!=2) or not all(finite_vector(a) and -1<=a[0]<=2 and .003<=a[1]<=2 and .003<=a[2]<=2 for a in rings) or any(a[0]>=b[0] for a,b in zip(rings,rings[1:])):errors.append(issue('SECTIONS',path+'.rings','Use 2–24 strictly ordered sections [t, radius_x, radius_z]; loft uses exactly two.'))
         if not finite_vector(p.get('color')) or any(not 0<=x<=1 for x in p['color']):errors.append(issue('MATERIAL',path+'.color','Linear RGB values must be in [0,1].'))
         if kind in ('sphere','ellipsoid') and (type(p.get('center_fraction')) not in (int,float) or not math.isfinite(p['center_fraction']) or not -.5<=p['center_fraction']<=1.5):errors.append(issue('CENTER',path+'.center_fraction','Expected a finite position fraction in [-0.5,1.5].'))
         if 'offset_local' in p and not finite_vector(p['offset_local']):errors.append(issue('OFFSET',path+'.offset_local','Expected a finite local XYZ offset.'))
+    supports=d.get('joint_supports',[])
+    if not isinstance(supports,list) or len(supports)>16:errors.append(issue('JOINT_SUPPORT','joint_supports','Use at most 16 support joints.'))
+    else:
+        for i,s in enumerate(supports):
+            if not isinstance(s,dict) or not isinstance(s.get('bone'),str) or s['bone'] not in bone_map or type(s.get('radius')) not in (int,float) or not math.isfinite(s['radius']) or not .01<=s['radius']<=.25 or not isinstance(s.get('influences'),list) or not 1<=len(s['influences'])<=4 or any(not isinstance(b,str) or b not in bone_map or b==s['bone'] for b in s['influences']):errors.append(issue('JOINT_SUPPORT',f'joint_supports[{i}]','Declare a support bone, radius and 1–4 source influence bones.'))
     settings=d['settings']
     if not isinstance(settings,dict):return errors+[issue('SETTINGS','settings','Expected an object.')]
     for key,lo,hi in [('voxel',.025,.15),('blend',.005,.12),('texture_size',256,2048),('max_triangles',500,20000)]:
@@ -65,6 +70,8 @@ def validate_spec(d):
     if type(settings.get('roughness',.85)) not in (int,float) or not math.isfinite(settings.get('roughness',.85)) or not .1<=settings.get('roughness',.85)<=1:errors.append(issue('ROUGHNESS','settings.roughness','Use 0.1–1.'))
     if type(settings.get('validation_substeps',1))!=int or not 1<=settings.get('validation_substeps',1)<=4:errors.append(issue('SUBSTEPS','settings.validation_substeps','Use 1–4 validation samples per frame.'))
     if settings.get('texture_size') not in (256,512,1024,2048):errors.append(issue('TEXTURE_SIZE','settings.texture_size','Choose 256,512,1024 or 2048.'))
+    if settings.get('appearance','textured') not in ('textured','clay'):errors.append(issue('APPEARANCE','settings.appearance','Use textured or clay.'))
+    if type(settings.get('surface_relaxation',0))!=int or not 0<=settings.get('surface_relaxation',0)<=6:errors.append(issue('RELAXATION','settings.surface_relaxation','Use 0–6 tangential relaxation steps.'))
     anim=d['animation']
     if not isinstance(anim,dict):return errors+[issue('ANIMATION','animation','Expected an animation object.')]
     fps=anim.get('fps');duration=anim.get('duration');count=anim.get('frame_count')

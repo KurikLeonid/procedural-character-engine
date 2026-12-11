@@ -33,7 +33,7 @@ for end, parent in [('front','chest'),('back','pelvis')]:
 BONE_MAP={b['id']:b for b in BONES}
 from .safety import build_contract, check_animation
 SKELETON=dict(id='dachshund.v1',units='meters',coordinates='Y_UP_RIGHT_HANDED',bones=BONES,**build_contract(BONES))
-SKELETON['name']='Такса'
+SKELETON['name']='Dachshund'
 SKELETON['forward']='+X'
 SKELETON['namespace']=SKELETON['id']
 import json
@@ -57,7 +57,7 @@ SKELETON=SKELETONS['dachshund.v1']
 
 
 def get_skeleton(id):
-    if not isinstance(id,str) or id not in SKELETONS:raise ValueError('Неизвестный skeleton_id')
+    if not isinstance(id,str) or id not in SKELETONS:raise ValueError('Unknown skeleton_id')
     return SKELETONS[id]
 
 
@@ -69,48 +69,48 @@ def number(x):
 def validate(data):
     errors=[]
     def err(path,message): errors.append(dict(path=path,message=message))
-    if not isinstance(data,dict): return [dict(path='$',message='Ожидается объект JSON')]
+    if not isinstance(data,dict): return [dict(path='$',message='Expected a JSON object')]
     try:skeleton=get_skeleton(data.get('skeleton_id'))
-    except ValueError:return [dict(path='skeleton_id',message='Неизвестная модель скелета')]
+    except ValueError:return [dict(path='skeleton_id',message='Unknown skeleton model')]
     bones=skeleton['bones'];bone_map={b['id']:b for b in bones}
     expected={'schema_version','skeleton_id','duration','fps','frame_count','actions','tracks'}
-    if set(data)!=expected: err('$','Поля должны соответствовать Animation JSON v1')
+    if set(data)!=expected: err('$','Fields must match Animation JSON v1')
     for key,value in [('schema_version','1.0'),('duration',5),('fps',12),('frame_count',60)]:
-        if data.get(key)!=value or (key in ('duration','fps','frame_count') and not number(data.get(key))): err(key,f'Ожидается {value}')
+        if data.get(key)!=value or (key in ('duration','fps','frame_count') and not number(data.get(key))): err(key,f'Expected {value}')
     actions=data.get('actions')
-    if not isinstance(actions,list) or not 1<=len(actions)<=64: err('actions','Нужно 1–64 действия')
+    if not isinstance(actions,list) or not 1<=len(actions)<=64: err('actions','Use 1–64 actions')
     else:
         for i,a in enumerate(actions):
             if not isinstance(a,dict) or set(a) not in ({'label','start','end'},{'label','start','end','kind'}) or not isinstance(a.get('label'),str) or not a['label'] or len(a['label'])>100 or type(a.get('start'))!=int or type(a.get('end'))!=int or not 0<=a['start']<a['end']<=59:
-                err(f'actions[{i}]','Нужны label и целые 0 ≤ start < end ≤ 59')
-            elif a.get('kind','custom') not in ('custom','run','jump','flip','look','wag'): err(f'actions[{i}].kind','Неизвестное действие')
+                err(f'actions[{i}]','Provide label and integers 0 ≤ start < end ≤ 59')
+            elif a.get('kind','custom') not in ('custom','run','jump','flip','look','wag'): err(f'actions[{i}].kind','Unknown action')
     tracks=data.get('tracks')
     if not isinstance(tracks,list) or not 1<=len(tracks)<=len(bones)*2:
-        err('tracks','Некорректное количество дорожек'); return errors
+        err('tracks','Invalid track count'); return errors
     seen=set()
     for i,t in enumerate(tracks):
         p=f'tracks[{i}]'
-        if not isinstance(t,dict) or set(t)!={'bone','channel','interpolation','keys'}: err(p,'Некорректные поля дорожки'); continue
+        if not isinstance(t,dict) or set(t)!={'bone','channel','interpolation','keys'}: err(p,'Invalid track fields'); continue
         bid=t['bone']; channel=t['channel']
-        if not isinstance(bid,str) or bid not in bone_map: err(p+'.bone','Неизвестный ID кости'); continue
-        if channel not in ('rotation','translation'): err(p+'.channel','rotation или translation'); continue
-        if channel=='translation' and bid!='bone.root': err(p,'Перемещать разрешено только root')
+        if not isinstance(bid,str) or bid not in bone_map: err(p+'.bone','Unknown bone ID'); continue
+        if channel not in ('rotation','translation'): err(p+'.channel','rotation or translation'); continue
+        if channel=='translation' and bid!='bone.root': err(p,'Only the root may translate')
         ident=(bid,channel)
-        if ident in seen: err(p,'Повторная дорожка')
+        if ident in seen: err(p,'Duplicate track')
         seen.add(ident)
-        if t['interpolation'] not in ('linear','smoothstep'): err(p+'.interpolation','linear или smoothstep')
+        if t['interpolation'] not in ('linear','smoothstep'): err(p+'.interpolation','linear or smoothstep')
         keys=t['keys']
-        if not isinstance(keys,list) or not 2<=len(keys)<=60: err(p+'.keys','Нужно 2–60 ключей'); continue
+        if not isinstance(keys,list) or not 2<=len(keys)<=60: err(p+'.keys','Use 2–60 keys'); continue
         previous=-1
         for j,k in enumerate(keys):
             kp=f'{p}.keys[{j}]'
-            if not isinstance(k,dict) or set(k)!={'frame','value'}: err(kp,'Нужны frame и value'); continue
+            if not isinstance(k,dict) or set(k)!={'frame','value'}: err(kp,'Provide frame and value'); continue
             f=k['frame']; v=k['value']
-            if type(f)!=int or not previous<f<=59: err(kp+'.frame','Кадры должны строго возрастать в диапазоне 0…59')
+            if type(f)!=int or not previous<f<=59: err(kp+'.frame','Frames must strictly increase in the range 0–59')
             if type(f)==int: previous=f
-            if not isinstance(v,list) or len(v)!=3 or not all(number(x) for x in v): err(kp+'.value','Ожидаются три конечных числа'); continue
+            if not isinstance(v,list) or len(v)!=3 or not all(number(x) for x in v): err(kp+'.value','Expected three finite numbers'); continue
             limits=bone_map[bid]['limits'] if channel=='rotation' else [[-5,5],[0,4],[-3,3]]
-            if any(not lo<=x<=hi for x,(lo,hi) in zip(v,limits)): err(kp+'.value','Нарушено ограничение кости или сцены')
+            if any(not lo<=x<=hi for x,(lo,hi) in zip(v,limits)): err(kp+'.value','Bone or scene constraint violated')
     return errors
 
 

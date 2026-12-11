@@ -1,15 +1,15 @@
 {
   "source": "assistant_llm",
-  "scenario": "Такса выбегает слева, три раза подпрыгивает, делает сальто, смотрит в камеру и виляет хвостом.",
-  "generation": "Анатомический план и числовые ключевые позы составлены LLM в этом чате. Внешний API и fixture не использовались. Движок не содержит хореографии.",
+  "scenario": "A dachshund runs in from the left, jumps three times, performs a flip, looks at the camera and wags its tail.",
+  "generation": "Anatomy plan and numeric key poses authored by an LLM in chat. No external API or fixture was used. The runtime contains no choreography.",
   "anatomy_rules": {
-    "root": "Траектория и ориентация всего тела. Центр вращения шаблона находится у пола; высота во время сальто выбрана с учётом смещения таза и носа относительно root.",
-    "pelvis_lumbar_spine_thorax_chest": "Не жёсткая палка: таз задаёт наклон корпуса, поясница, спина и грудной отдел распределяют изгиб. На отрыве грудь раньше таза поднимается; на посадке задние лапы достигают пола раньше передних. Для сальто позвоночник меняет кривизну при группировке и раскрытии.",
-    "front_scapula_upper_lower_ankle_paw_toe": "Лопатка, плечо, локоть и запястье участвуют в выносе и поджатии передней лапы. Сгибание локтя положительное Z; плечо отводится назад отрицательным Z; запястье компенсирует положение кисти. Кисть и пальцы сохраняют исходную локальную ориентацию, следуя запястью.",
-    "back_upper_lower_ankle_paw_toe": "Бедро, колено и скакательный сустав работают согласованно. При поджатии бедро положительное Z, колено отрицательное Z, скакательный сустав положительный Z. При отталкивании и подготовке к посадке цепочка раскрывается. Наклон таза компенсируется бедром при задней опоре.",
-    "neck_base_neck_head_nose": "Поворот к камере распределён поровну между шеей и головой: -45° Y и -45° Y. Так ухо остаётся вне капсулы шеи. Левое ухо отклонено на 20° Z, правое сохраняет исходную ориентацию. При прыжках шея компенсирует корпус, при сальто подбирает голову и раскрывается для посадки.",
-    "ear_chains": "Уши получают запаздывающие ключевые отклонения при ускорении, вращении и посадке. Физическая симуляция не используется.",
-    "tail_chain": "Хвост сопровождает изменения корпуса во всех фазах, при сальто подбирается и раскрывается. После взгляда в камеру задаётся отдельная волна виляния по трём сегментам с задержкой кончика."
+    "root": "Root trajectory and whole-body orientation. The template pivot is at floor level; flip height accounts for pelvis and nose offsets from the root.",
+    "pelvis_lumbar_spine_thorax_chest": "Articulated torso: pelvis controls body pitch while lumbar, spine and thorax distribute curvature. Chest rises before pelvis on takeoff; rear paws land before front paws. The spine changes curvature for tuck and extension during the flip.",
+    "front_scapula_upper_lower_ankle_paw_toe": "Scapula, shoulder, elbow and wrist reach and tuck each foreleg. Elbow flexion uses positive Z, shoulder retraction negative Z, and wrist rotation compensates for hand orientation. Hand and toe retain their local orientation under the wrist.",
+    "back_upper_lower_ankle_paw_toe": "Hip, knee and hock coordinate. Tucking uses positive hip Z, negative knee Z and positive hock Z. Extend the chain for push-off and landing. Hip rotation compensates pelvis tilt during rear support.",
+    "neck_base_neck_head_nose": "The camera look is split between neck and head: -45 degrees Y each. This keeps the ear outside the neck capsule. The left ear is offset 20 degrees Z; the right keeps its rest orientation. The neck compensates for body pitch and tucks and extends through the flip.",
+    "ear_chains": "Ears have delayed key offsets during acceleration, rotation and landing. No physics simulation is used.",
+    "tail_chain": "The tail follows body changes, tucks and extends during the flip. After the camera look, a separate wag wave runs through three segments with a delayed tip."
   },
   "phases": [
     {
@@ -17,87 +17,87 @@
         0,
         10
       ],
-      "action": "Бег слева",
-      "mechanics": "Чередование диагональных пар. Лопатки и плечи выносят передние лапы, локти складывают их при переносе; задние ноги чередуют вынос бедра и поджатие колена. Таз и позвоночник слегка колеблются; уши и хвост следуют с задержкой. К кадру 10 выравнивается корпус для первого прыжка."
+      "action": "Run in from the left",
+      "mechanics": "Alternate diagonal pairs. Scapulae and shoulders reach the forelegs while elbows fold during swing. Rear legs alternate hip reach and knee tuck. Pelvis and spine oscillate slightly; ears and tail lag. Align the body for the first jump by frame 10."
     },
     {
       "frames": [
         10,
         16
       ],
-      "action": "Первый прыжок",
-      "mechanics": "10 — собранная опора; 11 — передние лапы поджаты и грудь поднята, задние ещё у пола; 12 — отрыв задней части; 13 — вершина и поджатые четыре лапы; 14 — раскрытие задних лап; 15 — задняя опора, передняя часть ещё поднята; 16 — передние лапы опущены и корпус выровнен."
+      "action": "First jump",
+      "mechanics": "10: collected support; 11: front paws tuck and chest rises while rear paws remain near the floor; 12: rear takeoff; 13: apex with all four paws tucked; 14: extend rear paws; 15: rear support with front still raised; 16: lower front paws and level the body."
     },
     {
       "frames": [
         16,
         22
       ],
-      "action": "Второй прыжок",
-      "mechanics": "Тот же порядок опор с немного большей высотой: передний отрыв 17, поджатие задних 18, вершина 19, раскрытие 20, задняя посадка 21, передняя 22. Позвоночник и шея компенсируют наклон корпуса."
+      "action": "Second jump",
+      "mechanics": "The same support order at slightly greater height: front takeoff 17, rear tuck 18, apex 19, extension 20, rear landing 21, front landing 22. Spine and neck compensate for body tilt."
     },
     {
       "frames": [
         22,
         28
       ],
-      "action": "Третий прыжок",
-      "mechanics": "Передний отрыв 23, задний 24, вершина 25, раскрытие 26, задняя опора 27, передняя 28. Высота немного ниже второго; подготовка к отдельному сальто после завершённой посадки."
+      "action": "Third jump",
+      "mechanics": "Front takeoff 23, rear takeoff 24, apex 25, extension 26, rear support 27 and front support 28. Slightly lower than the second jump; finish landing before preparing the separate flip."
     },
     {
       "frames": [
         28,
         30
       ],
-      "action": "Подготовка и отталкивание для сальто",
-      "mechanics": "29 — сгибание задних ног и небольшое сгибание передних, наклон таза и сбор корпуса; 30 — раскрытие задних цепочек для отталкивания, передние уже поджаты, начинается полный оборот root."
+      "action": "Prepare and push off for flip",
+      "mechanics": "29: bend rear legs and slightly flex front legs, tilt pelvis and collect body; 30: extend rear chains for push-off, with front paws already tucked, and begin the full root rotation."
     },
     {
       "frames": [
         30,
         34
       ],
-      "action": "Группировка при вращении",
-      "mechanics": "Плечи и бёдра подбирают лапы к корпусу, локти и колени согнуты, запястья и скакательные суставы компенсируют направления. Поясница и грудной отдел сгибаются, шея и голова подбираются. На кадре 34 ориентация root 145 градусов: группировка сохраняется в локальной анатомии, несмотря на переворот."
+      "action": "Tuck during rotation",
+      "mechanics": "Shoulders and hips draw paws toward the body, elbows and knees flex, wrists and hocks compensate. Lumbar and thorax flex; neck and head tuck. At frame 34 the root is at 145 degrees; local anatomy retains the tuck while inverted."
     },
     {
       "frames": [
         34,
         38
       ],
-      "action": "Перевёрнутая фаза и начало раскрытия",
-      "mechanics": "34–36 — удержание компактной формы при прохождении перевёрнутого положения; после 36 тазобедренные и плечевые суставы раскрываются, колени и локти начинают разгибаться. Уши и хвост меняют направление с задержкой. К 38 оборот 295 градусов, ноги готовятся к посадке."
+      "action": "Inverted phase and initial extension",
+      "mechanics": "34–36: remain compact through inversion; after 36, open hips and shoulders and begin extending knees and elbows. Ears and tail reverse with delay. At 38 rotation reaches 295 degrees and legs prepare to land."
     },
     {
       "frames": [
         38,
         44
       ],
-      "action": "Раскрытие и посадка после сальто",
-      "mechanics": "40 — задние лапы раскрыты, передние вынесены, голова приподнята; 42 — полный оборот 360 градусов, ноги приближаются к полу; 43 — задние лапы у пола, грудь и передние ещё выше; 44 — передняя посадка, сгибание суставов поглощает движение. К 46 корпус и задние ноги выравниваются."
+      "action": "Extend and land after flip",
+      "mechanics": "40: rear paws extended, front paws reaching, head raised; 42: full 360-degree turn with paws approaching the floor; 43: rear paws near floor while chest and forelegs remain raised; 44: front landing with joint flexion absorbing motion. Body and rear legs level by 46."
     },
     {
       "frames": [
         44,
         50
       ],
-      "action": "Стабилизация и взгляд",
-      "mechanics": "44–46 — выравнивание позвоночника и опорных лап. Затем шея и голова поворачиваются на -45° Y каждая, вместе направляя нос к +Z. Левое ухо немного отведено, чтобы зарезервированный объём не пересекал шею."
+      "action": "Settle and look",
+      "mechanics": "44–46: align spine and supporting paws. Neck and head then rotate -45 degrees Y each, pointing the nose toward +Z. The left ear is offset to avoid the reserved neck volume."
     },
     {
       "frames": [
         50,
         59
       ],
-      "action": "Виляние хвостом",
-      "mechanics": "Корпус и лапы сохраняют опору, взгляд удерживается. Корень хвоста колеблется по Y, второй сегмент продолжает дугу с меньшей амплитудой, третий отстаёт на кадр, чтобы цепочка не поворачивалась как жёсткий стержень."
+      "action": "Tail wag",
+      "mechanics": "Keep body and paws supported and maintain the look. Tail root oscillates along Y; the second segment continues the arc at lower amplitude and the third lags one frame, avoiding rigid rotation of the whole chain."
     }
   ],
   "safety_constraints": {
-    "edge_ids": "Стабильные edge.* с явными start/end",
-    "layers": "layer.skeleton, layer.skin (+8 мм), layer.detail (+4 мм); это зарезервированные капсулы, не созданная геометрия",
-    "floor": "Все ключи высоты root подняты на 50 мм для толщины лап и запаса при интерполяции",
-    "head_turn": "Поворот головы и шеи скорректирован LLM по отчёту о пересечении уха с шеей",
-    "validation": "237 поз: каждый кадр и промежуточные четверти кадра. Это дискретная проверка, не доказательство непрерывной коллизийной безопасности."
+    "edge_ids": "Stable edge.* IDs with explicit start/end.",
+    "layers": "layer.skeleton, layer.skin (+8 mm), layer.detail (+4 mm); reserved capsules, not generated geometry.",
+    "floor": "Root height keys raised by 50 mm for paw thickness and interpolation clearance.",
+    "head_turn": "Head and neck turn repaired by the LLM using ear/neck intersection feedback.",
+    "validation": "237 poses: each frame and intermediate quarter frames. Sampled checks do not prove continuous collision safety."
   }
 }

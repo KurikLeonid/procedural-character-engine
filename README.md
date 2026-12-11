@@ -42,8 +42,9 @@ character-engine examples/animal.json --out exports/animal
 character-engine examples/alien.json --out exports/alien
 ```
 
-The output contains `character.glb`, `basecolor.png`, `orm.png`, `character.json` and
-`validation.json`. A failed build returns exit code 2 and withholds GLB export.
+The output contains `character.glb`, `character.json` and `validation.json`. Textured
+builds also include `basecolor.png` and `orm.png`. A failed build returns exit code 2
+and withholds GLB export. Clay builds remove stale baked maps from the output directory.
 
 - [Agent design rules and repair protocol](docs/AGENT_PROTOCOL.md)
 - [Strict provider JSON Schema](docs/character.schema.json)
@@ -54,6 +55,25 @@ HTTP contract: `GET /api/character/rules`, `GET /api/character/examples`,
 then `GET /api/character/file?id=...&name=character.glb` on success.
 Builds run on one worker and report stage progress. Only two active builds and eight
 cached results are retained. The API accepts declarative JSON, never executable code.
+
+## Human shape study
+
+The default human uses ordered elliptical cross sections (`type: sections`) for the torso,
+head and limbs, with independent width and depth at each anatomical landmark.
+The field interpolates the profiles, unions their volumes and relaxes the welded surface
+tangentially with projection back to the authored field. This is section-defined volume
+construction, not stacked 2D images or hand-authored production retopology.
+
+`settings.appearance: clay` skips UV/texture baking entirely and exports a neutral material.
+The studio offers **Untextured form** and **Mesh** for inspecting geometry.
+The 60-frame check clip shows neutral form at frame 0, elbows bent 105° at frame 16,
+left knee 95° at frame 38 and right knee 95° at frame 50. It is a deformation test, not a walk cycle.
+Collision checks include the half frames (119 poses). The tests also check actual joint angles,
+torso width/depth, head-to-height ratio and local joint extent against collapse.
+
+Joint-support bones are placed at the elbow/knee pivots and have explicit half-angle
+rotation tracks. Local weights transition to these bones to retain joint shape.
+They use standard linear skinning in the viewer and GLB; no viewer-only correction is applied.
 
 ## Implemented pipeline
 

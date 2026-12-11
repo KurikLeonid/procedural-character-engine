@@ -6,37 +6,37 @@
   "frame_count": 60,
   "actions": [
     {
-      "label": "Выпад",
+      "label": "Lunge",
       "kind": "custom",
       "start": 0,
       "end": 10
     },
     {
-      "label": "Разворот",
+      "label": "Turn around",
       "kind": "custom",
       "start": 10,
       "end": 22
     },
     {
-      "label": "Подготовка прыжка",
+      "label": "Prepare to jump",
       "kind": "custom",
       "start": 22,
       "end": 28
     },
     {
-      "label": "Прыжок с поворотом",
+      "label": "Turning jump",
       "kind": "custom",
       "start": 28,
       "end": 38
     },
     {
-      "label": "Приземление",
+      "label": "Land",
       "kind": "custom",
       "start": 38,
       "end": 46
     },
     {
-      "label": "Поклон",
+      "label": "Bow",
       "kind": "custom",
       "start": 46,
       "end": 59

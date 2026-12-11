@@ -1,7 +1,7 @@
 {
   "source": "assistant_llm",
-  "scenario": "Человек поднимает руки, поворачивается с переступанием, возвращается, опускает руки, приседает и выпрямляется.",
-  "anatomy": "Отдельная двуногая иерархия: таз, поясница, позвоночник, грудь, шея и голова; ключицы, плечи, локти, запястья, кисти и пальцы; тазобедренные, коленные, голеностопные суставы, пятки и носки.",
-  "motion": "0–14: подъём рук через плечи с участием ключиц и локтей. 14–20: удержание. 20–34: поворот и возврат с переносом правой ноги, левый носок служит ориентиром опоры; траектория root компенсирует поворот. 34–47: сгибание обоих бёдер, коленей и голеностопов, небольшой наклон корпуса и рук для баланса. Высота таза задаётся отдельными ключами, чтобы стопы не уходили под пол. 47–59: выпрямление. Движения заданы LLM числовыми ключами, программных движений нет.",
-  "constraints": "Собственные ограничения суставов и зоны рёбер. Сгибание колена только по положительному X. Все позы и промежуточные четверти кадра проверяются общим движком."
+  "scenario": "A person raises their arms, turns with a step, returns, lowers their arms, crouches and stands up.",
+  "anatomy": "A separate biped hierarchy: pelvis, lumbar spine, spine, chest, neck and head; clavicles, shoulders, elbows, wrists, hands and fingers; hips, knees, ankles, heels and toes.",
+  "motion": "0–14: raise the arms through shoulders with clavicle and elbow motion. 14–20: hold. 20–34: turn and return, stepping with the right foot while the left toe anchors support; root motion compensates for the turn. 34–47: flex both hips, knees and ankles, with a small torso and arm counterbalance. Pelvis height has explicit keys to keep feet above the floor. 47–59: stand up. Numeric keys are LLM-authored; the runtime contains no motion presets.",
+  "constraints": "Per-joint limits and edge safety zones. Knees flex only along positive X. Every frame and intermediate quarter frame is checked by the shared runtime."
 }

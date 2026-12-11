@@ -1,6 +1,6 @@
 {
   "id": "dachshund.v1",
-  "name": "Такса",
+  "name": "Dachshund",
   "bones": [
     {
       "id": "bone.root",

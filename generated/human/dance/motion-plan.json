@@ -1,45 +1,45 @@
 {
   "source": "assistant_llm",
-  "scenario": "Человек делает полный танцевальный оборот с переступанием и пластикой рук, переносит вес на левую ногу, поднимает правое колено, удерживает равновесие и возвращается в исходную стойку.",
-  "anatomy": "Руки меняют форму через ключицы, плечи и локти. При переступании ноги сгибаются по очереди. В равновесии левая нога выстраивается под тазом через небольшое отведение бедра и компенсацию голеностопом; правое бедро и колено сгибаются, руки служат противовесом. Корпус не является жёстким стержнем.",
+  "scenario": "A person completes a dance turn with stepping and expressive arms, transfers weight to the left leg, raises the right knee, balances and returns to the starting stance.",
+  "anatomy": "Arms articulate through clavicles, shoulders and elbows. Legs flex alternately when stepping. During balance, the left leg aligns beneath the pelvis through slight hip abduction and ankle compensation; the right hip and knee flex while arms counterbalance. The torso is articulated, not rigid.",
   "phases": [
     {
       "frames": [
         0,
         24
       ],
-      "mechanics": "Оборот 360 градусов за четыре фазы, чередование переноса свободной ноги, смена высоты и асимметрии рук."
+      "mechanics": "Complete a 360-degree turn in four phases, alternating the free stepping leg and varying arm height and asymmetry."
     },
     {
       "frames": [
         24,
         36
       ],
-      "mechanics": "Перенос корпуса к левой опоре, подъём правого бедра вперёд и наружу, сгибание правого колена. Левая голень остаётся почти прямой, левая стопа компенсирует наклон бедра."
+      "mechanics": "Transfer the body toward left support, raise the right thigh forward and outward and flex the right knee. The left shin stays nearly straight and the foot compensates for hip tilt."
     },
     {
       "frames": [
         36,
         42
       ],
-      "mechanics": "Удержание поднятого правого колена. Плечи, грудь и голова продолжают небольшое движение, а не замирают всей моделью."
+      "mechanics": "Hold the raised right knee. Shoulders, chest and head continue small movements rather than freezing the entire model."
     },
     {
       "frames": [
         42,
         54
       ],
-      "mechanics": "Постепенное раскрытие правой ноги и опускание стопы, возврат таза между опорами, руки плавно опускаются."
+      "mechanics": "Gradually extend the right leg and lower the foot, return the pelvis between the supports and lower the arms smoothly."
     },
     {
       "frames": [
         54,
         59
       ],
-      "mechanics": "Завершающая стойка; шея и корпус выравниваются, руки завершают движение позже таза."
+      "mechanics": "Finish in a standing pose. Neck and torso align; arms settle after the pelvis."
     }
   ],
-  "constraints": "Явные ключевые позы LLM. Проверки рёбер, пола и будущих слоёв общие для всех моделей. Стабильность центра масс и контактные силы пока не моделируются.",
+  "constraints": "Explicit LLM-authored key poses. Edge, floor and future-layer checks are shared across models. Center-of-mass stability and contact forces are not simulated.",
   "camera": {
     "yaw": 0.55,
     "pitch": 0.2

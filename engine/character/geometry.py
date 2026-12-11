@@ -16,7 +16,7 @@ class Field:
         for p in spec['primitives']:
             b=edges[p['edge']];j=self.index[b['id']];parent=self.index[b['parent']];a=self.P[parent];end=self.P[j];off=np.asarray(b['offset']);shift=np.asarray(p.get('offset_local',[0,0,0]));center=a+(end-a)*p.get('center_fraction',.5)+shift
             part=dict(p=p,a=a,b=end,offset=off,center=center,parent=parent,joint=j)
-            if p['type']=='loft':
+            if p['type'] in ('loft','sections'):
                 axis=off/np.linalg.norm(off);ref=np.array([0,1,0] if abs(axis[2])>.7 else [0,0,1]);x=np.cross(axis,ref);x/=np.linalg.norm(x);z=np.cross(x,axis)
                 part.update(axis=axis,x=x,z=z,shift=shift,length=np.linalg.norm(off))
                 pts=np.asarray(local_loft_vertices(p,off))+a;bounds.extend([pts.min(0),pts.max(0)])
@@ -35,8 +35,8 @@ class Field:
             elif kind in ('sphere','ellipsoid'):
                 q=pts-part['center'];r=part['radii'];k0=np.linalg.norm(q/r,axis=1);k1=np.linalg.norm(q/(r*r),axis=1);d=k0*(k0-1)/np.maximum(k1,1e-12);d=np.where(k0<1e-10,-r.min(),d)
             else:
-                q=pts-part['a']-part['shift'];length=part['length'];s=q@part['axis'];t=s/length;t0,rx0,rz0=p['rings'][0];t1,rx1,rz1=p['rings'][1]
-                u=np.clip((t-t0)/(t1-t0),0,1);rx=rx0+(rx1-rx0)*u;rz=rz0+(rz1-rz0)*u
+                q=pts-part['a']-part['shift'];length=part['length'];s=q@part['axis'];t=s/length;rings=np.asarray(p['rings']);t0=rings[0,0];t1=rings[-1,0]
+                rx=np.interp(t,rings[:,0],rings[:,1]);rz=np.interp(t,rings[:,0],rings[:,2])
                 radial=(np.sqrt((q@part['x']/rx)**2+(q@part['z']/rz)**2)-1)*np.minimum(rx,rz)
                 axial=np.maximum(t0*length-s,s-t1*length);outside=np.sqrt(np.maximum(radial,0)**2+np.maximum(axial,0)**2);d=outside+np.minimum(np.maximum(radial,axial),0)
             result.append(d)
@@ -57,13 +57,36 @@ class Field:
 
     def skin_weights(self,vertices):
         distances=self.distances(vertices);minimum=distances.min(axis=1,keepdims=True)
-        influence=np.maximum(0,1-(distances-minimum)/.16)**3
+        sectioned=any(p['p']['type']=='sections' for p in self.parts)
+        influence=np.maximum(0,1-(distances-minimum)/(.12 if sectioned else .16))**3
+        if sectioned:
+            # Euclidean proximity alone must not bind one leg to the other leg.
+            # Allow the nearest anatomical segment and its graph neighbours only.
+            neighbours=np.eye(len(self.spec['bones']),dtype=bool)
+            for b in self.spec['bones']:
+                if b['parent'] is not None:
+                    a=self.index[b['id']];c=self.index[b['parent']];neighbours[a,c]=neighbours[c,a]=True
+            connected=np.zeros((len(self.parts),len(self.parts)),dtype=bool)
+            for a,pa in enumerate(self.parts):
+                for b,pb in enumerate(self.parts):
+                    connected[a,b]=neighbours[np.ix_([pa['parent'],pa['joint']],[pb['parent'],pb['joint']])].any()
+            ownership=np.maximum(0,1-(distances-minimum)/.04)**3;ownership/=ownership.sum(axis=1,keepdims=True)
+            influence*=ownership@connected
         weights=np.zeros((len(vertices),len(self.spec['bones'])))
         for part_id,part in enumerate(self.parts):
             ab=part['b']-part['a'];t=np.clip((vertices-part['a'])@ab/max(ab@ab,1e-12),0,1)
             beta=np.clip((t-.72)/.28,0,1);beta=beta*beta*(3-2*beta)
+            if sectioned:beta=np.zeros_like(t)
             weights[:,part['parent']]+=influence[:,part_id]*(1-beta)
             weights[:,part['joint']]+=influence[:,part_id]*beta
+        # Optional support joints are ordinary exported bones. Their explicit half-angle
+        # tracks preserve joint volume with standard linear skinning, including in GLB.
+        for support in self.spec.get('joint_supports',[]):
+            j=self.index[support['bone']];distance=np.linalg.norm(vertices-self.P[j],axis=1)
+            alpha=np.clip((1-distance/support['radius'])/.45,0,1);alpha=alpha*alpha*(3-2*alpha)
+            allowed=[self.index[b] for b in support['influences']]
+            available=weights[:,allowed].sum(axis=1);transfer=weights[:,allowed]*alpha[:,None]
+            weights[:,allowed]-=transfer;weights[:,j]+=available*alpha
         joints=np.argsort(-weights,axis=1)[:,:4]
         selected=np.take_along_axis(weights,joints,axis=1)
         if joints.shape[1]<4:
@@ -105,6 +128,17 @@ def build_mesh(spec):
     if not len(f):raise ValueError('No surface found; reduce voxel size or enlarge primitives.')
     normal=np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]);keep=np.linalg.norm(normal,axis=1)>1e-12;f=f[keep];normal=normal[keep]
     gradient=field.gradient(v[f].mean(axis=1));flip=(normal*gradient).sum(axis=1)<0;f[flip]=f[flip][:,[0,2,1]]
+    # Relax marching-tetrahedra slivers along the implicit surface, without shrinking
+    # its authored cross sections. Topology stays welded and is audited afterwards.
+    if spec['settings'].get('surface_relaxation',0):
+        links=np.unique(np.sort(np.concatenate([f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]]),axis=1),axis=0)
+        degree=np.bincount(links.ravel(),minlength=len(v))[:,None]
+        for _ in range(spec['settings']['surface_relaxation']):
+            total=np.zeros_like(v);np.add.at(total,links[:,0],v[links[:,1]]);np.add.at(total,links[:,1],v[links[:,0]])
+            delta=.45*(total/np.maximum(degree,1)-v);g=field.gradient(v);g/=np.maximum(np.linalg.norm(g,axis=1,keepdims=True),1e-12)
+            delta-=g*(delta*g).sum(1,keepdims=True);v+=delta
+            for _ in range(2):
+                g=field.gradient(v);v-=g*(field(v)/np.maximum((g*g).sum(1),1e-12))[:,None]
     joints,weights=field.skin_weights(v)
     return dict(vertices=v,faces=f,joints=joints,weights=weights,field=field,grid_points=int(np.prod(shape)))
 

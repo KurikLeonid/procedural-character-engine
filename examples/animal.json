@@ -1997,7 +1997,9 @@
     "texture_size": 1024,
     "max_triangles": 14000,
     "validation_substeps": 1,
-    "roughness": 0.85
+    "roughness": 0.85,
+    "appearance": "textured",
+    "surface_relaxation": 0
   },
   "paint": [
     {
@@ -2039,5 +2041,6 @@
       ]
     }
   ],
-  "design_notes": "Quadruped rig with separate fore/hind chains, pointed ears and a raised articulated tail. Tail volumes were widened to remain connected at the selected voxel size. The first clip turns the head and moves the tail, while all four paws stay above the floor."
+  "design_notes": "Quadruped rig with separate fore/hind chains, pointed ears and a raised articulated tail. Tail volumes were widened to remain connected at the selected voxel size. The first clip turns the head and moves the tail, while all four paws stay above the floor.",
+  "joint_supports": []
 }

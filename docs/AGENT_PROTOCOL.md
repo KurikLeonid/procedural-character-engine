@@ -17,6 +17,16 @@ Bone IDs may be arbitrary strings. An edge ID is edge. plus the bone ID with the
 A volume binds to the edge of its distal bone. Root and non-rendered helpers need no volumes.
 Use connected overlapping volumes for a single surface. Adjacent attachment overlaps are intended.
 Capsules are circular round-ended segments. Ellipsoids use local parent XYZ radii and an edge-center fraction.
+For untextured shape studies set appearance=clay, paint=[], surface_relaxation=3; no texture is baked.
+Sections volumes have 2–24 ordered rings [t, radius_x, radius_z] along the rest bone edge.
+Explicitly vary both width and depth at anatomical landmarks; do not make a thin silhouette.
+Use several closely spaced rings around joints and taper hands/feet/head deliberately.
+The engine interpolates the radius profile, unions connected parts and relaxes the surface tangentially.
+For sectioned surfaces each segment primarily follows its proximal bone; weights blend across graph neighbours, not across unrelated nearby limbs.
+For elbow/knee volume preservation, optional joint_supports transfer local weights to a helper bone.
+Place that helper at the same pivot as the flexing joint, parent it to the upstream bone and
+author its rotation keys at half the flexion angle. Declare source influences and radius 0.12–0.17 m.
+Use joint_supports=[] when not needed. Helpers are ordinary bones in exported linear skinning.
 A loft is a convex eight-sided volume between two cross sections [t, radius_x, radius_z].
 Its axis follows the rest edge; first radial axis is cross(edgeAxis,Z), except near Z where Y is used.
 All volumes may have offset_local in the parent's rest axes. No executable code or URLs.

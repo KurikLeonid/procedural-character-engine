@@ -2157,7 +2157,9 @@
     "texture_size": 1024,
     "max_triangles": 14000,
     "validation_substeps": 1,
-    "roughness": 0.85
+    "roughness": 0.85,
+    "appearance": "textured",
+    "surface_relaxation": 0
   },
   "paint": [
     {
@@ -2199,5 +2201,6 @@
       ]
     }
   ],
-  "design_notes": "Invented anatomy: four independent arms, two legs, a tail and two sensory antennae. Upper and lower shoulder pairs are offset in height and depth. Antenna and ankle connectors are explicit volumes, so the resulting surface is connected at the selected resolution."
+  "design_notes": "Invented anatomy: four independent arms, two legs, a tail and two sensory antennae. Upper and lower shoulder pairs are offset in height and depth. Antenna and ankle connectors are explicit volumes, so the resulting surface is connected at the selected resolution.",
+  "joint_supports": []
 }
