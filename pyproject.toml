@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "procedural-character-engine"
+version = "0.2.0"
+description = "Text/JSON-driven low-poly characters, skinning, baked textures and animation validation"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.3,<3"]
+license = "MIT"
+
+[project.scripts]
+character-engine = "engine.character.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["engine*"]

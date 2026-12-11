@@ -1,0 +1,3017 @@
+{
+  "schema_version": "1.0",
+  "skeleton_id": "human.v1",
+  "duration": 5,
+  "fps": 12,
+  "frame_count": 60,
+  "actions": [
+    {
+      "label": "Выпад",
+      "kind": "custom",
+      "start": 0,
+      "end": 10
+    },
+    {
+      "label": "Разворот",
+      "kind": "custom",
+      "start": 10,
+      "end": 22
+    },
+    {
+      "label": "Подготовка прыжка",
+      "kind": "custom",
+      "start": 22,
+      "end": 28
+    },
+    {
+      "label": "Прыжок с поворотом",
+      "kind": "custom",
+      "start": 28,
+      "end": 38
+    },
+    {
+      "label": "Приземление",
+      "kind": "custom",
+      "start": 38,
+      "end": 46
+    },
+    {
+      "label": "Поклон",
+      "kind": "custom",
+      "start": 46,
+      "end": 59
+    }
+  ],
+  "tracks": [
+    {
+      "bone": "bone.root",
+      "channel": "translation",
+      "interpolation": "smoothstep",
+      "keys": [
+        {
+          "frame": 0,
+          "value": [
+            0,
+            0.202,
+            0
+          ]
+        },
+        {
+          "frame": 6,
+          "value": [
+            0,
+            0.122,
+            0.08
+          ]
+        },
+        {
+          "frame": 10,
+          "value": [
+            0,
+            0.047,
+            0.13
+          ]
+        },
+        {
+          "frame": 14,
+          "value": [
+            0,
+            0.232,
+            0.07
+          ]
+        },
+        {
+          "frame": 18,
+          "value": [
+            -0.08,
+            0.242,
+            0.03
+          ]
+        },
+        {
+          "frame": 22,
+          "value": [
+            -0.08,
+            0.242,
+            0
+          ]
+        },
+        {
+          "frame": 26,
+          "value": [
+            -0.08,
+            0.127,
+            0
+          ]
+        },
+        {
+          "frame": 28,
+          "value": [
+            -0.08,
+            0.312,
+            0
+          ]
+        },
+        {
+          "frame": 30,
+          "value": [
+            -0.05,
+            0.712,
+            0.03
+          ]
+        },
+        {
+          "frame": 34,
+          "value": [
+            0,
+            0.962,
+            0.06
+          ]
+        },
+        {
+          "frame": 38,
+          "value": [
+            0.05,
+            0.562,
+            0.09
+          ]
+        },
+        {
+          "frame": 42,
+          "value": [
+            0.08,
+            0.127,
+            0.1
+          ]
+        },
+        {
+          "frame": 46,
+          "value": [
+            0.08,
+            0.202,
+            0.1
+          ]
+        },
+        {
+          "frame": 50,
+          "value": [
+            0.08,
+            0.212,
+            0.1
+          ]
+        },
+        {
+          "frame": 54,
+          "value": [
+            0.08,
+            0.212,
+            0.1
+          ]
+        },
+        {
+          "frame": 59,
+          "value": [
+            0.08,
+            0.202,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "bone": "bone.root",
+      "channel": "rotation",
+      "interpolation": "linear",
+      "keys": [
+        {
+          "frame": 0,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 6,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 10,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 14,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 18,
+          "value": [
+            0,
+            80,
+            0
+          ]
+        },
+        {
+          "frame": 22,
+          "value": [
+            0,
+            180,
+            0
+          ]
+        },
+        {
+          "frame": 26,
+          "value": [
+            0,
+            180,
+            0
+          ]
+        },
+        {
+          "frame": 28,
+          "value": [
+            0,
+            185,
+            0
+          ]
+        },
+        {
+          "frame": 30,
+          "value": [
+            0,
+            215,
+            0
+          ]
+        },
+        {
+          "frame": 34,
+          "value": [
+            0,
+            285,
+            0
+          ]
+        },
+        {
+          "frame": 38,
+          "value": [
+            0,
+            350,
+            0
+          ]
+        },
+        {
+          "frame": 42,
+          "value": [
+            0,
+            360,
+            0
+          ]
+        },
+        {
+          "frame": 46,
+          "value": [
+            0,
+            360,
+            0
+          ]
+        },
+        {
+          "frame": 50,
+          "value": [
+            0,
+            360,
+            0
+          ]
+        },
+        {
+          "frame": 54,
+          "value": [
+            0,
+            360,
+            0
+          ]
+        },
+        {
+          "frame": 59,
+          "value": [
+            0,
+            360,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "bone": "bone.pelvis",
+      "channel": "rotation",
+      "interpolation": "smoothstep",
+      "keys": [
+        {
+          "frame": 0,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 6,
+          "value": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 10,
+          "value": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 14,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 18,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 22,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 26,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 28,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 30,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 34,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 38,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 42,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 46,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 50,
+          "value": [
+            8,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 54,
+          "value": [
+            8,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 59,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "bone": "bone.lumbar",
+      "channel": "rotation",
+      "interpolation": "smoothstep",
+      "keys": [
+        {
+          "frame": 0,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 6,
+          "value": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 10,
+          "value": [
+            8,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 14,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 18,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 22,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 26,
+          "value": [
+            4,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 28,
+          "value": [
+            -2,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 30,
+          "value": [
+            -3,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 34,
+          "value": [
+            -4,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 38,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 42,
+          "value": [
+            5,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 46,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 50,
+          "value": [
+            15,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 54,
+          "value": [
+            15,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 59,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "bone": "bone.spine",
+      "channel": "rotation",
+      "interpolation": "smoothstep",
+      "keys": [
+        {
+          "frame": 0,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 6,
+          "value": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 10,
+          "value": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 14,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 18,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 22,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 26,
+          "value": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 28,
+          "value": [
+            -2,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 30,
+          "value": [
+            -2,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 34,
+          "value": [
+            -2,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 38,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 42,
+          "value": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 46,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 50,
+          "value": [
+            8,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 54,
+          "value": [
+            8,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 59,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "bone": "bone.chest",
+      "channel": "rotation",
+      "interpolation": "smoothstep",
+      "keys": [
+        {
+          "frame": 0,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 6,
+          "value": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 10,
+          "value": [
+            5,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 14,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 18,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 22,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 26,
+          "value": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 28,
+          "value": [
+            -2,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 30,
+          "value": [
+            -2,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 34,
+          "value": [
+            -2,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 38,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 42,
+          "value": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 46,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 50,
+          "value": [
+            5,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 54,
+          "value": [
+            5,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 59,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "bone": "bone.neck",
+      "channel": "rotation",
+      "interpolation": "smoothstep",
+      "keys": [
+        {
+          "frame": 0,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 6,
+          "value": [
+            -3,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 10,
+          "value": [
+            -7,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 14,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 18,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 22,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 26,
+          "value": [
+            -5,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 28,
+          "value": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 30,
+          "value": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 34,
+          "value": [
+            4,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 38,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 42,
+          "value": [
+            -5,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 46,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 50,
+          "value": [
+            -10,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 54,
+          "value": [
+            -10,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 59,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "bone": "bone.head",
+      "channel": "rotation",
+      "interpolation": "smoothstep",
+      "keys": [
+        {
+          "frame": 0,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 6,
+          "value": [
+            -3,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 10,
+          "value": [
+            -6,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 14,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 18,
+          "value": [
+            0,
+            -10,
+            0
+          ]
+        },
+        {
+          "frame": 22,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 26,
+          "value": [
+            -4,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 28,
+          "value": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 30,
+          "value": [
+            4,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 34,
+          "value": [
+            4,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 38,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 42,
+          "value": [
+            -5,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 46,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 50,
+          "value": [
+            -10,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 54,
+          "value": [
+            -10,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 59,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "bone": "bone.leg.L.hip",
+      "channel": "rotation",
+      "interpolation": "smoothstep",
+      "keys": [
+        {
+          "frame": 0,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 6,
+          "value": [
+            -30,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 10,
+          "value": [
+            -50,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 14,
+          "value": [
+            -10,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 18,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 22,
+          "value": [
+            -20,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 26,
+          "value": [
+            -30,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 28,
+          "value": [
+            -8,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 30,
+          "value": [
+            -42,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 34,
+          "value": [
+            -50,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 38,
+          "value": [
+            -20,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 42,
+          "value": [
+            -30,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 46,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 50,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 54,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 59,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "bone": "bone.leg.L.knee",
+      "channel": "rotation",
+      "interpolation": "smoothstep",
+      "keys": [
+        {
+          "frame": 0,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 6,
+          "value": [
+            55,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 10,
+          "value": [
+            75,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 14,
+          "value": [
+            20,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 18,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 22,
+          "value": [
+            40,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 26,
+          "value": [
+            60,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 28,
+          "value": [
+            16,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 30,
+          "value": [
+            84,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 34,
+          "value": [
+            100,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 38,
+          "value": [
+            40,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 42,
+          "value": [
+            60,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 46,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 50,
+          "value": [
+            15,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 54,
+          "value": [
+            15,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 59,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "bone": "bone.leg.L.ankle",
+      "channel": "rotation",
+      "interpolation": "smoothstep",
+      "keys": [
+        {
+          "frame": 0,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 6,
+          "value": [
+            -25,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 10,
+          "value": [
+            -25,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 14,
+          "value": [
+            -10,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 18,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 22,
+          "value": [
+            -20,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 26,
+          "value": [
+            -30,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 28,
+          "value": [
+            -8,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 30,
+          "value": [
+            -42,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 34,
+          "value": [
+            -50,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 38,
+          "value": [
+            -20,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 42,
+          "value": [
+            -30,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 46,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 50,
+          "value": [
+            -15,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 54,
+          "value": [
+            -15,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 59,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "bone": "bone.arm.L.clavicle",
+      "channel": "rotation",
+      "interpolation": "smoothstep",
+      "keys": [
+        {
+          "frame": 0,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 6,
+          "value": [
+            0,
+            0,
+            -4
+          ]
+        },
+        {
+          "frame": 10,
+          "value": [
+            0,
+            0,
+            -6
+          ]
+        },
+        {
+          "frame": 14,
+          "value": [
+            0,
+            0,
+            -8
+          ]
+        },
+        {
+          "frame": 18,
+          "value": [
+            0,
+            0,
+            -10
+          ]
+        },
+        {
+          "frame": 22,
+          "value": [
+            0,
+            0,
+            -5
+          ]
+        },
+        {
+          "frame": 26,
+          "value": [
+            0,
+            0,
+            -4
+          ]
+        },
+        {
+          "frame": 28,
+          "value": [
+            0,
+            0,
+            -12
+          ]
+        },
+        {
+          "frame": 30,
+          "value": [
+            0,
+            0,
+            -8
+          ]
+        },
+        {
+          "frame": 34,
+          "value": [
+            0,
+            0,
+            -8
+          ]
+        },
+        {
+          "frame": 38,
+          "value": [
+            0,
+            0,
+            -5
+          ]
+        },
+        {
+          "frame": 42,
+          "value": [
+            0,
+            0,
+            -4
+          ]
+        },
+        {
+          "frame": 46,
+          "value": [
+            0,
+            0,
+            -2
+          ]
+        },
+        {
+          "frame": 50,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 54,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 59,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "bone": "bone.arm.L.shoulder",
+      "channel": "rotation",
+      "interpolation": "smoothstep",
+      "keys": [
+        {
+          "frame": 0,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 6,
+          "value": [
+            -30,
+            0,
+            -25
+          ]
+        },
+        {
+          "frame": 10,
+          "value": [
+            -45,
+            0,
+            -40
+          ]
+        },
+        {
+          "frame": 14,
+          "value": [
+            0,
+            0,
+            -90
+          ]
+        },
+        {
+          "frame": 18,
+          "value": [
+            0,
+            0,
+            -110
+          ]
+        },
+        {
+          "frame": 22,
+          "value": [
+            -25,
+            0,
+            -50
+          ]
+        },
+        {
+          "frame": 26,
+          "value": [
+            15,
+            0,
+            -25
+          ]
+        },
+        {
+          "frame": 28,
+          "value": [
+            0,
+            0,
+            -115
+          ]
+        },
+        {
+          "frame": 30,
+          "value": [
+            0,
+            0,
+            -75
+          ]
+        },
+        {
+          "frame": 34,
+          "value": [
+            0,
+            0,
+            -85
+          ]
+        },
+        {
+          "frame": 38,
+          "value": [
+            0,
+            0,
+            -60
+          ]
+        },
+        {
+          "frame": 42,
+          "value": [
+            -20,
+            0,
+            -45
+          ]
+        },
+        {
+          "frame": 46,
+          "value": [
+            0,
+            0,
+            -15
+          ]
+        },
+        {
+          "frame": 50,
+          "value": [
+            20,
+            0,
+            -15
+          ]
+        },
+        {
+          "frame": 54,
+          "value": [
+            20,
+            0,
+            -15
+          ]
+        },
+        {
+          "frame": 59,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "bone": "bone.arm.L.elbow",
+      "channel": "rotation",
+      "interpolation": "smoothstep",
+      "keys": [
+        {
+          "frame": 0,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 6,
+          "value": [
+            -30,
+            0,
+            -10
+          ]
+        },
+        {
+          "frame": 10,
+          "value": [
+            -45,
+            0,
+            -15
+          ]
+        },
+        {
+          "frame": 14,
+          "value": [
+            0,
+            0,
+            -20
+          ]
+        },
+        {
+          "frame": 18,
+          "value": [
+            0,
+            0,
+            -20
+          ]
+        },
+        {
+          "frame": 22,
+          "value": [
+            -25,
+            0,
+            -10
+          ]
+        },
+        {
+          "frame": 26,
+          "value": [
+            0,
+            0,
+            -15
+          ]
+        },
+        {
+          "frame": 28,
+          "value": [
+            0,
+            0,
+            -20
+          ]
+        },
+        {
+          "frame": 30,
+          "value": [
+            0,
+            0,
+            -30
+          ]
+        },
+        {
+          "frame": 34,
+          "value": [
+            0,
+            0,
+            -35
+          ]
+        },
+        {
+          "frame": 38,
+          "value": [
+            0,
+            0,
+            -15
+          ]
+        },
+        {
+          "frame": 42,
+          "value": [
+            -15,
+            0,
+            -10
+          ]
+        },
+        {
+          "frame": 46,
+          "value": [
+            0,
+            0,
+            -5
+          ]
+        },
+        {
+          "frame": 50,
+          "value": [
+            0,
+            0,
+            -10
+          ]
+        },
+        {
+          "frame": 54,
+          "value": [
+            0,
+            0,
+            -10
+          ]
+        },
+        {
+          "frame": 59,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "bone": "bone.arm.L.wrist",
+      "channel": "rotation",
+      "interpolation": "smoothstep",
+      "keys": [
+        {
+          "frame": 0,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 6,
+          "value": [
+            0,
+            0,
+            5
+          ]
+        },
+        {
+          "frame": 10,
+          "value": [
+            0,
+            0,
+            5
+          ]
+        },
+        {
+          "frame": 14,
+          "value": [
+            0,
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 18,
+          "value": [
+            0,
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 22,
+          "value": [
+            0,
+            0,
+            5
+          ]
+        },
+        {
+          "frame": 26,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 28,
+          "value": [
+            0,
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 30,
+          "value": [
+            0,
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 34,
+          "value": [
+            0,
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 38,
+          "value": [
+            0,
+            0,
+            5
+          ]
+        },
+        {
+          "frame": 42,
+          "value": [
+            0,
+            0,
+            3
+          ]
+        },
+        {
+          "frame": 46,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 50,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 54,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 59,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "bone": "bone.leg.R.hip",
+      "channel": "rotation",
+      "interpolation": "smoothstep",
+      "keys": [
+        {
+          "frame": 0,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 6,
+          "value": [
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 10,
+          "value": [
+            20,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 14,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 18,
+          "value": [
+            -25,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 22,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 26,
+          "value": [
+            -30,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 28,
+          "value": [
+            -8,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 30,
+          "value": [
+            -42,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 34,
+          "value": [
+            -50,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 38,
+          "value": [
+            -20,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 42,
+          "value": [
+            -30,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 46,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 50,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 54,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 59,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "bone": "bone.leg.R.knee",
+      "channel": "rotation",
+      "interpolation": "smoothstep",
+      "keys": [
+        {
+          "frame": 0,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 6,
+          "value": [
+            30,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 10,
+          "value": [
+            35,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 14,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 18,
+          "value": [
+            50,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 22,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 26,
+          "value": [
+            60,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 28,
+          "value": [
+            16,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 30,
+          "value": [
+            84,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 34,
+          "value": [
+            100,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 38,
+          "value": [
+            40,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 42,
+          "value": [
+            60,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 46,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 50,
+          "value": [
+            15,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 54,
+          "value": [
+            15,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 59,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "bone": "bone.leg.R.ankle",
+      "channel": "rotation",
+      "interpolation": "smoothstep",
+      "keys": [
+        {
+          "frame": 0,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 6,
+          "value": [
+            -40,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 10,
+          "value": [
+            -55,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 14,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 18,
+          "value": [
+            -25,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 22,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 26,
+          "value": [
+            -30,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 28,
+          "value": [
+            -8,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 30,
+          "value": [
+            -42,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 34,
+          "value": [
+            -50,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 38,
+          "value": [
+            -20,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 42,
+          "value": [
+            -30,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 46,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 50,
+          "value": [
+            -15,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 54,
+          "value": [
+            -15,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 59,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "bone": "bone.arm.R.clavicle",
+      "channel": "rotation",
+      "interpolation": "smoothstep",
+      "keys": [
+        {
+          "frame": 0,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 6,
+          "value": [
+            0,
+            0,
+            4
+          ]
+        },
+        {
+          "frame": 10,
+          "value": [
+            0,
+            0,
+            6
+          ]
+        },
+        {
+          "frame": 14,
+          "value": [
+            0,
+            0,
+            4
+          ]
+        },
+        {
+          "frame": 18,
+          "value": [
+            0,
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 22,
+          "value": [
+            0,
+            0,
+            5
+          ]
+        },
+        {
+          "frame": 26,
+          "value": [
+            0,
+            0,
+            4
+          ]
+        },
+        {
+          "frame": 28,
+          "value": [
+            0,
+            0,
+            12
+          ]
+        },
+        {
+          "frame": 30,
+          "value": [
+            0,
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 34,
+          "value": [
+            0,
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 38,
+          "value": [
+            0,
+            0,
+            5
+          ]
+        },
+        {
+          "frame": 42,
+          "value": [
+            0,
+            0,
+            4
+          ]
+        },
+        {
+          "frame": 46,
+          "value": [
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "frame": 50,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 54,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 59,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "bone": "bone.arm.R.shoulder",
+      "channel": "rotation",
+      "interpolation": "smoothstep",
+      "keys": [
+        {
+          "frame": 0,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 6,
+          "value": [
+            -20,
+            0,
+            40
+          ]
+        },
+        {
+          "frame": 10,
+          "value": [
+            -25,
+            0,
+            50
+          ]
+        },
+        {
+          "frame": 14,
+          "value": [
+            -20,
+            0,
+            50
+          ]
+        },
+        {
+          "frame": 18,
+          "value": [
+            -15,
+            0,
+            75
+          ]
+        },
+        {
+          "frame": 22,
+          "value": [
+            -25,
+            0,
+            50
+          ]
+        },
+        {
+          "frame": 26,
+          "value": [
+            15,
+            0,
+            25
+          ]
+        },
+        {
+          "frame": 28,
+          "value": [
+            0,
+            0,
+            115
+          ]
+        },
+        {
+          "frame": 30,
+          "value": [
+            0,
+            0,
+            75
+          ]
+        },
+        {
+          "frame": 34,
+          "value": [
+            0,
+            0,
+            85
+          ]
+        },
+        {
+          "frame": 38,
+          "value": [
+            0,
+            0,
+            60
+          ]
+        },
+        {
+          "frame": 42,
+          "value": [
+            -20,
+            0,
+            45
+          ]
+        },
+        {
+          "frame": 46,
+          "value": [
+            0,
+            0,
+            15
+          ]
+        },
+        {
+          "frame": 50,
+          "value": [
+            20,
+            0,
+            15
+          ]
+        },
+        {
+          "frame": 54,
+          "value": [
+            20,
+            0,
+            15
+          ]
+        },
+        {
+          "frame": 59,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "bone": "bone.arm.R.elbow",
+      "channel": "rotation",
+      "interpolation": "smoothstep",
+      "keys": [
+        {
+          "frame": 0,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 6,
+          "value": [
+            -20,
+            0,
+            10
+          ]
+        },
+        {
+          "frame": 10,
+          "value": [
+            -30,
+            0,
+            15
+          ]
+        },
+        {
+          "frame": 14,
+          "value": [
+            -20,
+            0,
+            15
+          ]
+        },
+        {
+          "frame": 18,
+          "value": [
+            -25,
+            0,
+            20
+          ]
+        },
+        {
+          "frame": 22,
+          "value": [
+            -25,
+            0,
+            10
+          ]
+        },
+        {
+          "frame": 26,
+          "value": [
+            0,
+            0,
+            15
+          ]
+        },
+        {
+          "frame": 28,
+          "value": [
+            0,
+            0,
+            20
+          ]
+        },
+        {
+          "frame": 30,
+          "value": [
+            0,
+            0,
+            30
+          ]
+        },
+        {
+          "frame": 34,
+          "value": [
+            0,
+            0,
+            35
+          ]
+        },
+        {
+          "frame": 38,
+          "value": [
+            0,
+            0,
+            15
+          ]
+        },
+        {
+          "frame": 42,
+          "value": [
+            -15,
+            0,
+            10
+          ]
+        },
+        {
+          "frame": 46,
+          "value": [
+            0,
+            0,
+            5
+          ]
+        },
+        {
+          "frame": 50,
+          "value": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "frame": 54,
+          "value": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "frame": 59,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "bone": "bone.arm.R.wrist",
+      "channel": "rotation",
+      "interpolation": "smoothstep",
+      "keys": [
+        {
+          "frame": 0,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 6,
+          "value": [
+            0,
+            0,
+            -5
+          ]
+        },
+        {
+          "frame": 10,
+          "value": [
+            0,
+            0,
+            -5
+          ]
+        },
+        {
+          "frame": 14,
+          "value": [
+            0,
+            0,
+            -5
+          ]
+        },
+        {
+          "frame": 18,
+          "value": [
+            0,
+            0,
+            -5
+          ]
+        },
+        {
+          "frame": 22,
+          "value": [
+            0,
+            0,
+            -5
+          ]
+        },
+        {
+          "frame": 26,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 28,
+          "value": [
+            0,
+            0,
+            -8
+          ]
+        },
+        {
+          "frame": 30,
+          "value": [
+            0,
+            0,
+            -8
+          ]
+        },
+        {
+          "frame": 34,
+          "value": [
+            0,
+            0,
+            -8
+          ]
+        },
+        {
+          "frame": 38,
+          "value": [
+            0,
+            0,
+            -5
+          ]
+        },
+        {
+          "frame": 42,
+          "value": [
+            0,
+            0,
+            -3
+          ]
+        },
+        {
+          "frame": 46,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 50,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 54,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 59,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}
